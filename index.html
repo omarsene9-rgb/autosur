@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoSur.sn – La plateforme de l'automobiliste sénégalais</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- CONNEXION -->
+<div id="login" class="login hidden">
+  <div class="lhero">
+    <div class="logo">Auto<span>Sur</span>.sn</div>
+    <h2>Toute la vie de votre véhicule, au même endroit.</h2>
+    <ul>
+      <li>🚗 Vos véhicules et documents en sécurité</li>
+      <li>🔔 Alertes d'assurance et de visite technique</li>
+      <li>🆘 SOS Panne géolocalisé</li>
+      <li>💳 Paiement Wave / Orange Money</li>
+    </ul>
+  </div>
+  <form class="lbox" id="lf" novalidate>
+    <h3>Connexion</h3>
+    <p class="s">Entrez votre numéro de téléphone (ou e-mail) pour recevoir un code OTP.</p>
+    <label for="lid">Téléphone ou e-mail</label>
+    <input id="lid" placeholder="77 123 45 67  ou  nom@email.com" autocomplete="off">
+    <label for="lrole">Profil</label>
+    <select id="lrole"><option value="client">Automobiliste / Client</option><option value="admin">Administrateur AutoSur.sn</option></select>
+    <div id="otpbox" class="hidden">
+      <label for="lotp">Code OTP reçu par SMS</label>
+      <input id="lotp" inputmode="numeric" maxlength="6" placeholder="------">
+    </div>
+    <button type="button" class="btn ghost full" data-act="otp" id="otpbtn">Recevoir le code OTP</button>
+    <button type="submit" class="btn full">Se connecter</button>
+    <p class="hint">Mode démonstration : le code OTP est affiché à l'écran (123456).</p>
+  </form>
+</div>
+
+<!-- APPLICATION -->
+<div id="app" class="app hidden">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="top">
+      <button class="burger" data-act="menu" aria-label="Menu">☰</button>
+      <div class="crumb" id="crumb"></div>
+      <a class="bell" href="#/alertes" title="Alertes">🔔<b id="bellN">0</b></a>
+      <div class="user"><div class="av" id="uav">A</div><div><span id="uname"></span><small id="urole"></small></div></div>
+      <button class="btn ghost" data-act="logout">Déconnexion</button>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden"></div>
+<div id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
